@@ -4,6 +4,7 @@ import asyncio
 
 import pygame as pg
 from constants import WINDOW_HEIGHT, WINDOW_WIDTH
+from scene import Scene
 
 
 class Game:
@@ -12,11 +13,17 @@ class Game:
         pg.display.set_caption("Cat Detective Moving Demo")
 
         self.display_surface = pg.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
-        self.display_surface.fill("salmon4")
         self.clock = pg.time.Clock()
 
+        self.scene = Scene()
+
     def run(self) -> bool:
-        # dt = self.clock.tick(60) / 1000
+        dt = self.clock.tick(60) / 1000
+
+        self.scene.update(dt)
+
+        self.display_surface.fill("salmon4")
+        self.scene.draw()
         pg.display.update()
 
         for event in pg.event.get():
