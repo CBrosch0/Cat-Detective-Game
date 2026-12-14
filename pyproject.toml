@@ -1,0 +1,7 @@
+[tool.pylint."messages control"]
+disable = [
+    "all"
+]
+enable = [
+    "W0201", # Attribute defined outside __init__
+]
